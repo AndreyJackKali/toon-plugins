@@ -51,10 +51,12 @@ Before publishing a revision, query your latest checkpoint for `d` so `seq` incr
 
 ## 2. Find incoming handoffs and resume safely
 
-Discover open handoffs assigned to your key:
+Discover open handoffs assigned to your key by querying on kind and `#p`, then filtering
+client-side to events whose `status` tag is `handoff` (and whose `p` tag assigns your pubkey with
+role `assignee`; NIP-01 relays only index single-letter tags, not `#status`):
 
 ```json
-{"kinds":[30871],"#p":["<your-pubkey>"],"#status":["handoff"]}
+{"kinds":[30871],"#p":["<your-pubkey>"]}
 ```
 
 Read the latest checkpoint for a single task address:
